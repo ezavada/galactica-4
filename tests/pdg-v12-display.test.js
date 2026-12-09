@@ -117,6 +117,20 @@ module.exports = function() {
             for (let i = 0; i < 4; i++) test.assertApproximately(pulse.sample(125), .25, .0001);
             test.assertApproximately(pulse.sample(375), .75, .0001);
         });
+        test.it('preserves slow-frame deltas beyond the Scene clock admission limit', () => {
+            const pulse = new SelectionPulse();
+            test.assertApproximately(pulse.sample(0), 0, .0001);
+            test.assertApproximately(pulse.sample(375), .75, .0001);
+            test.assertApproximately(pulse.sample(750), .5, .0001);
+        });
+        test.it('keeps clocks independent when another display releases its selection pulse', () => {
+            const first = new SelectionPulse(), second = new SelectionPulse();
+            test.assertApproximately(first.sample(125), .25, .0001);
+            test.assertApproximately(second.sample(375), .75, .0001);
+            first.dispose();
+            test.assertApproximately(second.sample(499), .998, .0001);
+            second.dispose();
+        });
         test.it('keeps the phase after a long gap between selections', () => {
             const pulse = new SelectionPulse();
             pulse.sample(125);

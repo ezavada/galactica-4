@@ -20,7 +20,7 @@ the v4 automated suite was verified on 2026-08-25 with
 covered classes and helpers behave as tested, but do not prove that the
 playable runtime invokes every scaffolded system.
 
-Latest validated full-suite result: 1842 passed, 0 failed on public/development native PDG. Item-specific browser and source audits are recorded below.
+Latest validated full-suite result (2026-12-09): 1844 passed, 0 failed on the public PDG v1.3.0 macOS arm64 release. Item-specific browser and source audits are recorded below.
 
 ### Status key
 
@@ -60,10 +60,10 @@ Full parity is still unproven. The current open work is:
 3. **Sound and native application evidence.** Selected replacement artwork is
    now validated; the user has superseded original-PICT pixel equivalence. The
    original QuickTime acoustic comparison remains separate sound work.
-   Connected macOS/Windows fullscreen/focus/audio/Quit validation and replacement
-   of the pinned native runtime remain unverified. Respect the user's deferred
-   public PDG integration for 1.2.1; this goal does not authorize new public-repo
-   engine fixes now.
+   Connected macOS/Windows fullscreen/focus/audio/Quit validation remains
+   unverified. Desktop and browser builds now pin public PDG v1.3.0 following
+   the 2026-12-09 runtime upgrade. Earlier notes about deferred
+   v1.2.1 packaging describe the previous runtime pin.
 4. **External discovery/support services.** Local UDP discovery and HTTP joining
    have implemented paths and localhost tests. Recorded physical-LAN restrictions
    and unavailable matchmaker/community/update destinations need owner review
@@ -75,8 +75,8 @@ Full parity is still unproven. The current open work is:
    for source evidence and retained v4 differences. Map-generation completion
    does not close the separate native, service or localization requirements.
 
-The latest full-suite evidence is **1,842 passing tests, zero failures** on each
-current public and development native executable. Artwork tests now validate the
+The latest full-suite evidence is **1,844 passing tests, zero failures** on the
+public PDG v1.3.0 macOS arm64 release. Artwork tests now validate the
 selected replacements and archived provenance; the previous two failures are
 resolved. This supports the tested paths and does not certify all UI, external
 service, connected-hardware or packaged-platform requirements.
@@ -151,7 +151,7 @@ are explicitly excluded from shipped-v3 parity.
 | Map display modes | Ownership, production, tech, defense, growth, shipbuilding and research brightness modes. | ✅ Implemented | ✅ Implemented | Command Menu → Map display offers all seven working modes to players and observers. Ownership retains existing visuals; numeric modes normalize brightness over known owned systems, with a localized range legend. Defense includes docked allied ships/fleets/satellites; economic allocation modes use target levels. Tech/defense also shade visible ships/fleets using the system range; economic modes de-emphasize mobiles. Unknown enemy metrics cannot alter shading or normalization. Equal/empty ranges are finite. Mode is per-game and is retained by local file saves, matching v3. |
 | Danger display | Dormant button/command in v3. | ❌ Missing / not a parity blocker | ❌ Missing / not a parity blocker | Audited `CStar::GetDangerLevel`, `CShip::GetDangerLevel` and base implementation all return zero; `GalacticaDoc::RecalcHighestValues` comments out danger statistics. There is no functioning v3 danger metric to port. V4 offers the seven working modes and does not invent a danger calculation. |
 | Scanner/range circles | v3 UI can render ranges/spheres of influence. | ✅ Implemented | ✅ Implemented | Settings/F6 controls default-on, persistent scanner overlays. Systems form three owner-colored unioned influence bands (4×/2×/1× range); selected scanners show three rings (1×/2×/4×) even when the setting is off. Ordinary unselected mobile scanners show one ring; looping couriers only show rings when selected. System coverage requires allied/omniscient or Tech knowledge, while mobile rings follow v3 visible-ship eligibility. |
-| Full screen | Window menu toggle. | 🟡 Partial | 🟡 Partial | Localized command-menu and startup/in-game Settings toggles use actual browser fullscreen state and native PDG APIs; Settings shows localized failure feedback without closing or overwriting the saved choice. Browser entry/exit, external exit, rejection/retry and wide-screen click coordinates verified in all six languages. Native GLFW monitor switching and default-port restoration are fixed in both PDG repos. An earlier private-engine run passed real entry/exit/restoration cycles on three connected displays; the current execution session reports zero displays, so the public backport cannot yet be validated on connected monitors. Fullscreen preferences persist; native launch restores immediately and browser launch waits for the first click/key gesture. The pinned v1.2.0 archive still lacks the engine fix: v4 detects its unchanged actual state, reports failure and retains the saved preference. Updating the packaged runtime remains unfinished. |
+| Full screen | Window menu toggle. | 🟡 Partial | 🟡 Partial | Localized command-menu and startup/in-game Settings toggles use actual browser fullscreen state and native PDG APIs; Settings shows localized failure feedback without closing or overwriting the saved choice. Browser entry/exit, external exit, rejection/retry and wide-screen click coordinates verified in all six languages. Native GLFW monitor switching and default-port restoration are fixed in both PDG repos. An earlier private-engine run passed real entry/exit/restoration cycles on three connected displays; the current execution session reports zero displays, so the public backport cannot yet be validated on connected monitors. Fullscreen preferences persist; native launch restores immediately and browser launch waits for the first click/key gesture. The pinned PDG v1.3.0 release now includes the engine fix. Connected-monitor verification of the released runtime remains pending. |
 | Nebula/background art | Persisted, default-on nebula preference; black map when disabled. | ✅ Implemented | ✅ Implemented | Settings → Show nebula background retains the choice through browser/native preferences and new games. On uses existing zoom-scaled parallax art and a missing-image gradient fallback; off clears the entire viewport black without drawing/loading another background. Influence bands dim to the v3 black-background levels (0.0625/0.09375/0.1875 versus 0.1/0.15/0.3) by updating cached drawing attributes; geometry masks are reused. Star animation, decorative exterior stars, grid, rings, controls and simulation remain independent. |
 
 ### Possible map/display enhancements beyond v3, not counted in Section 2

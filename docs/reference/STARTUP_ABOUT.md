@@ -307,9 +307,8 @@ cancellation assertion also failed once. Individual reruns passed; failure logs
 are retained. The runner now waits for completed shutdown instead of assuming
 that asynchronous save/cleanup has finished after 250 ms.
 
-Remaining validation and packaging: `tools/pdg-release.env` still pins the old
-v1.2.0 archive, whose native paths bypass these decisions. Update the packaged
-runtime before claiming default-install parity. Connected macOS window/Command-Q
+Runtime update (2026-12-09): `tools/pdg-release.env` now pins public PDG
+v1.3.0, which includes the native quit-request hooks. Connected macOS window/Command-Q
 and Windows GUI validation remain pending; their hooks are implemented, not
 runtime-proven here. Other application/window commands and Map Generation remain
 pending. These are follow-up items, not completion of the entire parity goal.
