@@ -41,7 +41,7 @@ no sibling `pdg` or `pdg-devel` checkout is required.
 - Rendezvous and fleet UI
 - Ship naming and events
 - AI skill autoplay
-- PDG v1.2 camera, retained panel text, and selection scripts
+- PDG camera, retained panel text, and Scene-clock selection scripts
 
 - `player-name.test.js`: selected-name replacement, spaces and Unicode editing, caret/delete behavior, 32-character limit, configuration/map integration, native/browser preferences, pointer Start bounds and all six languages.
 - `player-comparison.test.js`: all v3 summary metrics, population/production units, integer technology averages, nested members/satellites, dead/unfinished exclusions, unowned/defeated/unassigned rows, raw production extrema, rendered colors/dashes, paging, modal input and all six languages.

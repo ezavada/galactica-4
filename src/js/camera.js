@@ -1,4 +1,4 @@
-// PDG v1.2 camera adapter for Galactica-4
+// PDG camera adapter for Galactica-4
 // Manages view transformation (zoom + pan) for the map display
 
 class Camera {

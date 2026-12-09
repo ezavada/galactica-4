@@ -1,6 +1,6 @@
 # Testing Guide for Galactica-4
 
-Last reviewed: 2026-10-12
+Last reviewed: 2026-12-09
 
 ## Running the suite
 
@@ -13,18 +13,19 @@ cd /Users/edz/Documents/Personal/galactica-4
 ./gad4 tests/run-tests.js
 ```
 
-Latest verified result with the current public/development native executables:
+Latest verified result with the downloaded public PDG v1.3.0 macOS arm64 release:
 
 ```text
-Total: 1842
-Passed: 1842 ✓
+Total: 1844
+Passed: 1844 ✓
 Failed: 0 ✗
 ```
 
 The artwork checks now validate the selected replacement assets and original
-provenance in its archive location. Both native executables pass all 1,842 tests.
-The previous two failures are resolved; dated writeback logs retain their actual
-results rather than being presented as green runs.
+provenance in its archive location. Selection-pulse checks cover manual Scene
+advancement, slow frames, independent display clocks and disposal. The runtime
+selection checks also pass: `python3 tests/test_runtime_selection.py` (4 tests).
+Dated writeback logs retain their original results.
 
 The output is intentionally verbose because several game systems still log turn, combat, movement, and construction diagnostics.
 
@@ -203,7 +204,7 @@ test.assertThrows(fn, message)
 
 The suite is designed to exit 0 on success and 1 on failure. It requires the `gad4`/PDG runtime and the project `data/` directory, but it does not require network access.
 
-Fullscreen verification: the command menu control was exercised with trusted browser mouse clicks in all six languages, including entry/exit, wider-screen letterboxing and click coordinates, external exit, rejection and retry. Native transition verification requires a connected monitor; this session reports zero monitors. Run `PDG_EXECUTABLE=/path/to/fixed/pdg ../pdg/test/unit fullscreen port` on a monitor-equipped Mac (the engine test wrapper can also be run from its own checkout). The new PDG backend fix is not present in the pinned v1.2.0 release archive yet.
+Fullscreen verification: the command menu control was exercised with trusted browser mouse clicks in all six languages, including entry/exit, wider-screen letterboxing and click coordinates, external exit, rejection and retry. Native transition verification requires a connected monitor; this session reports zero monitors. Run `PDG_EXECUTABLE=/path/to/fixed/pdg ../pdg/test/unit fullscreen port` on a monitor-equipped Mac (the engine test wrapper can also be run from its own checkout). The pinned PDG v1.3.0 release includes the backend fix; connected-display validation remains separate from the automated suite.
 
 Map display modes: `tests/map-display-modes.test.js` covers visible-system ranges, finite empty/equal values, target-versus-actual allocations, docked defense, mobile de-emphasis and visibility, chooser actions and legend hit regions. Full suite: 795 passed on both the pinned runtime and rebuilt engine. Browser native mouse clicks selected all seven modes, Esc closed the chooser, hidden tech changes did not affect known shading, and legend clicks left selection unchanged. All six translations and a 640×480 CSS viewport were checked. Evidence: `/private/tmp/galactica-parity/map-display-{before,after}` and `/private/tmp/galactica-map-display-tests.log`.
 
@@ -911,9 +912,8 @@ once-only lifecycle.
 
 ### Native quit-request integration
 
-With a rebuilt PDG runtime that exports `eventType_QuitRequest`, OS/window-close
-requests use the same save decisions as application Quit. The pinned v1.2.0
-archive does not yet contain this engine change.
+The pinned PDG v1.3.0 runtime exports `eventType_QuitRequest`, so OS/window-close
+requests use the same save decisions as application Quit.
 
 ```bash
 node tools/test-web-quit.cjs /private/tmp/galactica-quit-request-app /private/tmp/quit-request-en en native-request
